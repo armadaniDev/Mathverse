@@ -1,0 +1,129 @@
+/* --- CONTAINER HALAMAN UTAMA --- */
+.dashboard-page-wrapper {
+  background: #0f172a;
+  min-height: 100vh;
+  padding: 60px 40px 140px 40px; /* Jarak bawah agar tidak mentok floating navbar */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.dashboard-title {
+  font-size: clamp(28px, 4vw, 40px);
+  color: #ffffff;
+  font-weight: 800;
+  margin-bottom: 40px;
+  width: 100%;
+  max-width: 1000px;
+  text-align: left;
+  letter-spacing: -1px;
+}
+
+/* --- GRID LAYOUT --- */
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 30px;
+  width: 100%;
+  max-width: 1000px;
+}
+
+/* --- KARTU DASHBOARD (GLASSMORPHISM PREMIUM) --- */
+.dashboard-card {
+  padding: 40px 35px;
+  border-radius: 24px;
+  background: rgba(30, 41, 59, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  transition: border-color 0.3s ease;
+}
+
+.dashboard-card:hover {
+  border-color: rgba(56, 189, 248, 0.3);
+}
+
+/* Badge Ikon Mini */
+.card-badge-icon {
+  font-size: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  width: 45px;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+/* --- TIPOGRAFI HURUF --- */
+.dashboard-card h2 {
+  font-size: 16px;
+  color: #94a3b8;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin: 0;
+}
+
+.dashboard-card h1 {
+  font-size: 54px;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 10px 0;
+  line-height: 1;
+}
+
+.unit-text {
+  font-size: 20px;
+  color: #38bdf8;
+  font-weight: 600;
+}
+
+.level-prefix {
+  font-size: 28px;
+  color: #38bdf8;
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+.card-sub {
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-top: 10px;
+}
+
+/* --- VISUAL PROGRESS BAR --- */
+.progress-container {
+  width: 100%;
+  margin-top: 15px;
+}
+
+.progress-text {
+  display: flex;
+  justify-content: space-between;
+  color: #94a3b8;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.progress-bar-bg {
+  width: 100%;
+  height: 8px;
+  background: rgba(15, 23, 42, 0.6);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #38bdf8, #818cf8); /* Gradasi warna bar yang estetik */
+  border-radius: 100px;
+}

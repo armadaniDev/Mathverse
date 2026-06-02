@@ -1,0 +1,138 @@
+/* --- CONTAINER UTAMA HALAMAN --- */
+.quiz-page {
+  background: #0f172a;
+  min-height: 100vh;
+  padding: 60px 20px 140px 20px; /* Jarak bawah longgar agar tidak tertutup navbar */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box;
+}
+
+.quiz-page h1 {
+  font-size: clamp(28px, 4vw, 40px);
+  color: #ffffff;
+  font-weight: 800;
+  margin-bottom: 30px;
+  width: 100%;
+  max-width: 650px;
+  text-align: left;
+}
+
+.quiz-container {
+  width: 100%;
+  max-width: 650px; /* Menjaga ukuran kuis tetap proporsional */
+}
+
+.quiz-progress {
+  color: #94a3b8;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  letter-spacing: 1px;
+}
+
+/* --- KARTU KUIS (SOLUSI UTAMA TAMPILAN) --- */
+.quiz-card {
+  background: rgba(30, 41, 59, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 35px 30px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  width: 100%;
+  box-sizing: border-box; /* Memastikan padding tidak merusak lebar */
+}
+
+.quiz-question {
+  color: #f8fafc;
+  font-size: 18px;
+  line-height: 1.6;
+  margin: 0 0 25px 0;
+  font-weight: 600;
+}
+
+/* --- DAFTAR TOMBOL JAWABAN (MEMBUAT VERTIKAL & LEBAR) --- */
+.quiz-options {
+  display: flex;
+  flex-direction: column; /* Membuat susunan tombol berderet ke bawah */
+  gap: 12px;              /* Jarak antar tombol */
+  width: 100%;
+}
+
+/* --- TOMBOL OPSI INDIVIDU --- */
+.quiz-opt-btn {
+  display: block;
+  width: 100%;            /* Memaksa tombol memenuhi lebar kartu kuis */
+  padding: 16px 20px;     /* Memberikan ruang di dalam tombol agar besar */
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+  color: #cbd5e1;
+  font-size: 16px;
+  font-weight: 500;
+  text-align: left;       /* Teks pilihan rata kiri agar rapi */
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+}
+
+/* Efek Sorot */
+.quiz-opt-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(56, 189, 248, 0.4);
+  color: #ffffff;
+}
+
+/* --- WARNA INTERAKTIF JAWABAN --- */
+.quiz-opt-btn.correct {
+  background: rgba(16, 185, 129, 0.15) !important;
+  border-color: #10b981 !important;
+  color: #10b981 !important;
+}
+
+.quiz-opt-btn.wrong {
+  background: rgba(239, 68, 68, 0.15) !important;
+  border-color: #ef4444 !important;
+  color: #ef4444 !important;
+}
+
+.quiz-opt-btn.disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* --- BUTTON BERIKUTNYA --- */
+.quiz-footer-action {
+  margin-top: 25px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.next-btn {
+  background: #38bdf8;
+  color: #0f172a;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 15px;
+  transition: background 0.2s;
+}
+
+.next-btn:hover {
+  background: #0ea5e9;
+}
+
+.score-summary-text {
+  color: #94a3b8;
+  font-size: 16px;
+  margin-bottom: 35px;
+  line-height: 1.5;
+}
+
+.score-summary-text strong {
+  font-size: 18px;
+}

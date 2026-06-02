@@ -1,0 +1,110 @@
+/* --- CONTAINER HALAMAN UTAMA --- */
+.calc-page-wrapper {
+  background: #0f172a;
+  min-height: 100vh;
+  padding: 60px 20px 140px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  box-sizing: border-box;
+}
+
+.calc-page-wrapper h1 {
+  font-size: clamp(28px, 4vw, 40px);
+  color: #ffffff;
+  font-weight: 800;
+  margin-bottom: 40px;
+  width: 100%;
+  max-width: 400px;
+  text-align: left;
+  letter-spacing: -1px;
+}
+
+/* --- KOTAK KALKULATOR (GLASSMORPHISM) --- */
+.calculator-card {
+  background: rgba(30, 41, 59, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 28px;
+  padding: 24px;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  width: 100%;
+  max-width: 400px;
+  box-sizing: border-box;
+}
+
+/* --- DISPLAY MONITOR KALKULATOR --- */
+.calc-display {
+  width: 100%;
+  height: 80px;
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 0 20px;
+  color: #ffffff;
+  font-size: 32px;
+  text-align: right;
+  outline: none;
+  margin-bottom: 20px;
+  box-sizing: border-box;
+  font-family: monospace;
+}
+
+/* --- GRID TATA LETAK BUTTON --- */
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+/* --- TOMBOL UTAMA --- */
+.calc-btn {
+  height: 65px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+  color: #f8fafc;
+  font-size: 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.calc-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* --- VARIASI WARNA TOMBOL INTERAKTIF --- */
+.calc-btn.operator {
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.05);
+  border-color: rgba(56, 189, 248, 0.1);
+}
+.calc-btn.operator:hover {
+  background: rgba(56, 189, 248, 0.15);
+}
+
+.calc-btn.function {
+  color: #f43f5e; /* Warna merah muda untuk hapus/backspace */
+  background: rgba(244, 63, 94, 0.05);
+}
+.calc-btn.function:hover {
+  background: rgba(244, 63, 94, 0.15);
+}
+
+.calc-btn.equals {
+  background: #38bdf8;
+  color: #0f172a;
+  grid-row: span 2; /* Membuat tombol sama dengan memanjang ke bawah */
+  height: auto;
+}
+.calc-btn.equals:hover {
+  background: #0ea5e9;
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.4);
+}
+
+.calc-btn.zero {
+  grid-column: span 2; /* Membuat tombol angka 0 melebar dua kolom */
+}

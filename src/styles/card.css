@@ -1,0 +1,85 @@
+/* --- LAYOUT UTAMA --- */
+.home-layout {
+  background: #0f172a; /* Menjaga kesinambungan warna dari Hero */
+  min-height: 100vh;
+}
+
+.subject-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  padding: 80px 10%; /* Padding lebih longgar terasa lebih bernapas/premium */
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* --- KARTU MATERI (GLASSMORPHISM PREMIUM) --- */
+.subject-card {
+  padding: 35px 30px;
+  border-radius: 24px;
+  background: rgba(30, 41, 59, 0.4); /* Gelap transparan */
+  border: 1px solid rgba(255, 255, 255, 0.05); /* Tepi tipis elegan */
+  backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Teks rata kiri lebih profesional daripada tengah */
+}
+
+/* Efek Glow Tipis saat Kartu di-Hover */
+.subject-card:hover {
+  border-color: rgba(56, 189, 248, 0.4);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 30px rgba(56, 189, 248, 0.05);
+}
+
+/* --- DETAIL ELEMEN DALAM KARTU --- */
+.card-icon {
+  font-size: 28px;
+  color: #38bdf8;
+  background: rgba(56, 189, 248, 0.1);
+  width: 55px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  margin-bottom: 20px;
+}
+
+.subject-card h3 {
+  color: #ffffff;
+  font-size: 22px;
+  margin: 0;
+  font-weight: 700;
+}
+
+.subject-card p {
+  margin-top: 12px;
+  margin-bottom: 0;
+  color: #94a3b8; /* Warna teks deskripsi lebih redup agar hierarki visual jelas */
+  font-size: 15px;
+  line-height: 1.6;
+  flex-grow: 1; /* Memaksa tombol selalu sejajar di bawah */
+}
+
+/* --- TOMBOL KARTU --- */
+.subject-card button {
+  margin-top: 25px;
+  padding: 10px 24px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #f8fafc;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.subject-card button:hover {
+  background: #38bdf8;
+  color: #0f172a;
+  border-color: #38bdf8;
+  box-shadow: 0 4px 12px rgba(56, 189, 248, 0.2);
+}
