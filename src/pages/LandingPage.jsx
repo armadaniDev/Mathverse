@@ -39,6 +39,8 @@ body{font-family:'Jost',sans-serif;background:#0a0a08;color:#e8e0d0;overflow-x:h
 @keyframes lineGrow{from{width:0;}to{width:60px;}}
 @keyframes floatY{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
 @keyframes float3d{0%,100%{transform:translateY(0) rotateX(0) rotateZ(0);}25%{transform:translateY(-8px) rotateX(2deg) rotateZ(1deg);}75%{transform:translateY(8px) rotateX(-2deg) rotateZ(-1deg);}}
+@keyframes slideInRight{from{opacity:0;transform:translateX(100px);}to{opacity:1;transform:translateX(0);}}
+@keyframes scrollLeft{0%{transform:translateX(0);}33.33%{transform:translateX(-33.33%);}66.66%{transform:translateX(-66.66%);}100%{transform:translateX(0);}}
 
 .animate-hero{opacity:0;animation:fadeUp .9s ease forwards;}
 .d1{animation-delay:.1s;} .d2{animation-delay:.3s;} .d3{animation-delay:.5s;} .d4{animation-delay:.7s;} .d5{animation-delay:.9s;}
@@ -2469,6 +2471,123 @@ function DemoSection() {
   );
 }
 
+/* ── TECH SCROLL DIVIDER ──────────────────────────────────────── */
+function TechScrollDivider() {
+  const techs = [
+    { name: "React", icon: "⚛️" },
+    { name: "Flutter", icon: "🎨" },
+    { name: "Unity", icon: "🎮" },
+    { name: "Node.js", icon: "💚" },
+    { name: "Phaser.js", icon: "⚡" },
+    { name: "Laravel", icon: "🔴" },
+    { name: "Three.js", icon: "📦" },
+    { name: "Firebase", icon: "🔥" },
+    { name: "PostgreSQL", icon: "🐘" },
+    { name: "UI/UX", icon: "🎯" },
+    { name: "REST API", icon: "🔗" },
+    { name: "AWS", icon: "☁️" },
+  ];
+
+  // Create expanded list for seamless scrolling
+  const expandedTechs = [...techs, ...techs, ...techs];
+
+  return (
+    <section
+      style={{
+        padding: "60px 0",
+        background:
+          "linear-gradient(90deg,var(--dark2) 0%,var(--dark) 50%,var(--dark2) 100%)",
+        borderTop: "1px solid var(--border)",
+        borderBottom: "1px solid var(--border)",
+        overflow: "hidden",
+        position: "relative",
+      }}
+    >
+      {/* Gradient fade left */}
+      <div
+        style={{
+          position: "absolute",
+          left: 0,
+          top: 0,
+          bottom: 0,
+          width: 120,
+          background: "linear-gradient(90deg, var(--dark2), transparent)",
+          zIndex: 10,
+          pointerEvents: "none",
+        }}
+      />
+      {/* Gradient fade right */}
+      <div
+        style={{
+          position: "absolute",
+          right: 0,
+          top: 0,
+          bottom: 0,
+          width: 120,
+          background: "linear-gradient(90deg, transparent, var(--dark2))",
+          zIndex: 10,
+          pointerEvents: "none",
+        }}
+      />
+
+      <div
+        style={{
+          display: "flex",
+          gap: 20,
+          animation: "scrollLeft 50s linear infinite",
+          width: "fit-content",
+          paddingLeft: 60,
+          paddingRight: 60,
+        }}
+      >
+        {expandedTechs.map((tech, i) => (
+          <div
+            key={i}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 10,
+              padding: "14px 28px",
+              border: "1px solid var(--border)",
+              borderRadius: "50px",
+              background: "rgba(201,168,76,.04)",
+              whiteSpace: "nowrap",
+              flexShrink: 0,
+              transition: "all .3s",
+              backdropFilter: "blur(10px)",
+            }}
+            onMouseEnter={(e) => {
+              e.currentTarget.style.background = "rgba(201,168,76,.15)";
+              e.currentTarget.style.borderColor = "var(--gold)";
+              e.currentTarget.style.transform = "translateY(-3px)";
+              e.currentTarget.style.boxShadow =
+                "0 10px 30px rgba(201,168,76,.2)";
+            }}
+            onMouseLeave={(e) => {
+              e.currentTarget.style.background = "rgba(201,168,76,.04)";
+              e.currentTarget.style.borderColor = "var(--border)";
+              e.currentTarget.style.transform = "translateY(0)";
+              e.currentTarget.style.boxShadow = "none";
+            }}
+          >
+            <span style={{ fontSize: 20, lineHeight: 1 }}>{tech.icon}</span>
+            <span
+              style={{
+                fontSize: 13,
+                fontWeight: 600,
+                color: "var(--text-muted)",
+                letterSpacing: ".05em",
+              }}
+            >
+              {tech.name}
+            </span>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 /* ── MAIN COMPONENT ─────────────────────────────────────────── */
 export default function App() {
   const scrolled = useScrolled();
@@ -2963,6 +3082,8 @@ export default function App() {
 
       <DemoSection />
 
+      <TechScrollDivider />
+
       {/* ── SKILLS ───────────────────────────────────────────── */}
       <section id="keahlian" style={{ padding: "120px 60px" }}>
         <div style={{ maxWidth: 1100, margin: "0 auto" }}>
@@ -3046,15 +3167,62 @@ export default function App() {
               </div>
             </Reveal>
             <Reveal delay={0.15}>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-                {SKILLS.map((s, i) => (
-                  <span
-                    key={s}
-                    className="skill-pill"
-                    style={{ animationDelay: `${i * 0.04}s` }}
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
+                {[
+                  { name: "React / Next.js", icon: "⚛️" },
+                  { name: "Flutter", icon: "🎨" },
+                  { name: "Unity 3D", icon: "🎮" },
+                  { name: "Node.js", icon: "💚" },
+                  { name: "Phaser.js", icon: "⚡" },
+                  { name: "Laravel", icon: "🔴" },
+                  { name: "Three.js", icon: "📦" },
+                  { name: "Firebase", icon: "🔥" },
+                  { name: "PostgreSQL", icon: "🐘" },
+                  { name: "UI/UX Design", icon: "🎯" },
+                  { name: "REST API", icon: "🔗" },
+                  { name: "App Store Publish", icon: "📱" },
+                ].map((skill, i) => (
+                  <div
+                    key={skill.name}
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 8,
+                      border: "1px solid var(--border)",
+                      padding: "10px 18px",
+                      fontSize: 12,
+                      letterSpacing: ".06em",
+                      textTransform: "uppercase",
+                      color: "var(--text-muted)",
+                      borderRadius: "50px",
+                      background: "rgba(201,168,76,.04)",
+                      transition: "all .3s",
+                      cursor: "pointer",
+                      animation: `slideInRight .6s ease forwards`,
+                      animationDelay: `${i * 0.05}s`,
+                      opacity: 0,
+                    }}
+                    onMouseEnter={(e) => {
+                      e.currentTarget.style.borderColor = "var(--gold)";
+                      e.currentTarget.style.background = "rgba(201,168,76,.15)";
+                      e.currentTarget.style.color = "var(--gold)";
+                      e.currentTarget.style.transform = "translateY(-2px)";
+                      e.currentTarget.style.boxShadow =
+                        "0 8px 20px rgba(201,168,76,.15)";
+                    }}
+                    onMouseLeave={(e) => {
+                      e.currentTarget.style.borderColor = "var(--border)";
+                      e.currentTarget.style.background = "rgba(201,168,76,.04)";
+                      e.currentTarget.style.color = "var(--text-muted)";
+                      e.currentTarget.style.transform = "translateY(0)";
+                      e.currentTarget.style.boxShadow = "none";
+                    }}
                   >
-                    {s}
-                  </span>
+                    <span style={{ fontSize: 16, lineHeight: 1 }}>
+                      {skill.icon}
+                    </span>
+                    {skill.name}
+                  </div>
                 ))}
               </div>
               <div
