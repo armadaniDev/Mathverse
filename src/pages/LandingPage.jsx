@@ -38,6 +38,7 @@ body{font-family:'Jost',sans-serif;background:#0a0a08;color:#e8e0d0;overflow-x:h
 @keyframes shimmer{0%{background-position:-200% center;}100%{background-position:200% center;}}
 @keyframes lineGrow{from{width:0;}to{width:60px;}}
 @keyframes floatY{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+@keyframes float3d{0%,100%{transform:translateY(0) rotateX(0) rotateZ(0);}25%{transform:translateY(-8px) rotateX(2deg) rotateZ(1deg);}75%{transform:translateY(8px) rotateX(-2deg) rotateZ(-1deg);}}
 
 .animate-hero{opacity:0;animation:fadeUp .9s ease forwards;}
 .d1{animation-delay:.1s;} .d2{animation-delay:.3s;} .d3{animation-delay:.5s;} .d4{animation-delay:.7s;} .d5{animation-delay:.9s;}
@@ -98,6 +99,10 @@ body{font-family:'Jost',sans-serif;background:#0a0a08;color:#e8e0d0;overflow-x:h
 .testi-card{border:1px solid var(--border);background:var(--dark3);padding:36px;position:relative;}
 .testi-card::before{content:'"';position:absolute;top:-10px;left:28px;font-family:'Cormorant Garamond',serif;font-size:80px;color:var(--gold-dim);line-height:1;}
 
+.process-card{border:1px solid var(--border);background:var(--dark3);padding:36px;position:relative;transition:all .3s;cursor:pointer;}
+.process-card:hover{border-color:var(--border-hover);background:#1f1f16;transform:translateY(-2px);}
+.process-card::before{content:attr(data-number);position:absolute;top:20px;right:20px;font-family:'Cormorant Garamond',serif;font-size:64px;color:var(--gold-dim);line-height:1;opacity:.5;}
+
 .step-num{width:48px;height:48px;border:1px solid var(--border-hover);display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--gold);flex-shrink:0;}
 
 .form-input{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--border);padding:14px 18px;font-family:'Jost',sans-serif;font-size:14px;color:var(--text);outline:none;transition:border-color .3s;}
@@ -111,7 +116,6 @@ select.form-input option{background:#1a1a14;}
 .divider-gold{display:flex;align-items:center;gap:20px;margin:12px 0;}
 .divider-gold::before,.divider-gold::after{content:'';flex:1;height:1px;background:var(--border);}
 
-progress-bar track styles
 .progress-track{background:rgba(255,255,255,.06);height:2px;width:100%;position:relative;}
 .progress-fill{height:2px;background:linear-gradient(90deg,var(--gold-dim),var(--gold));transition:width .5s ease;}
 `;
@@ -263,6 +267,198 @@ const PLANS = [
     ],
   },
 ];
+
+/* ── HERO ILLUSTRATION ──────────────────────────────────────── */
+function HeroIllustration() {
+  return (
+    <svg
+      viewBox="0 0 400 500"
+      xmlns="http://www.w3.org/2000/svg"
+      style={{
+        width: "100%",
+        maxWidth: 500,
+        animation: "float3d 6s ease-in-out infinite",
+      }}
+    >
+      {/* Background elements */}
+      <defs>
+        <linearGradient id="heroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop
+            offset="0%"
+            style={{ stopColor: "var(--gold-light)", stopOpacity: 0.3 }}
+          />
+          <stop
+            offset="100%"
+            style={{ stopColor: "var(--gold-dim)", stopOpacity: 0.1 }}
+          />
+        </linearGradient>
+      </defs>
+
+      {/* Floating orbs */}
+      <circle
+        cx="80"
+        cy="100"
+        r="40"
+        style={{ fill: "url(#heroGrad)" }}
+        opacity="0.4"
+      />
+      <circle
+        cx="320"
+        cy="150"
+        r="50"
+        style={{ fill: "var(--gold-dim)" }}
+        opacity="0.15"
+      />
+      <circle
+        cx="100"
+        cy="380"
+        r="35"
+        style={{ fill: "var(--gold-light)" }}
+        opacity="0.2"
+      />
+
+      {/* Laptop/Device illustration */}
+      <g transform="translate(200,250)">
+        {/* Screen */}
+        <rect
+          x="-100"
+          y="-80"
+          width="200"
+          height="140"
+          rx="8"
+          style={{
+            fill: "var(--dark3)",
+            stroke: "var(--gold-dim)",
+            strokeWidth: 2,
+          }}
+        />
+        <rect
+          x="-95"
+          y="-72"
+          width="190"
+          height="125"
+          rx="4"
+          style={{
+            fill: "var(--dark)",
+            stroke: "var(--gold)",
+            strokeWidth: 1.5,
+            opacity: 0.5,
+          }}
+        />
+
+        {/* Screen content bars */}
+        <rect
+          x="-80"
+          y="-60"
+          width="160"
+          height="8"
+          rx="2"
+          style={{ fill: "var(--gold-light)" }}
+          opacity="0.4"
+        />
+        <rect
+          x="-80"
+          y="-45"
+          width="100"
+          height="6"
+          rx="1"
+          style={{ fill: "var(--gold)" }}
+          opacity="0.3"
+        />
+        <rect
+          x="-80"
+          y="-35"
+          width="140"
+          height="6"
+          rx="1"
+          style={{ fill: "var(--gold-dim)" }}
+          opacity="0.2"
+        />
+        <rect
+          x="-80"
+          y="-25"
+          width="120"
+          height="6"
+          rx="1"
+          style={{ fill: "var(--gold)" }}
+          opacity="0.25"
+        />
+
+        {/* Keyboard */}
+        <rect
+          x="-105"
+          y="65"
+          width="210"
+          height="50"
+          rx="4"
+          style={{ fill: "var(--gold-dim)", opacity: 0.15 }}
+        />
+        <g opacity="0.3">
+          {[...Array(5)].map((_, i) => (
+            <rect
+              key={i}
+              x={-100 + i * 40}
+              y="75"
+              width="30"
+              height="25"
+              rx="2"
+              style={{ fill: "var(--border-hover)" }}
+            />
+          ))}
+        </g>
+
+        {/* Trackpad */}
+        <rect
+          x="-35"
+          y="100"
+          width="70"
+          height="10"
+          rx="2"
+          style={{ fill: "var(--gold)", opacity: 0.2 }}
+        />
+      </g>
+
+      {/* Code brackets decoration */}
+      <text
+        x="20"
+        y="80"
+        style={{ fontSize: 24, fill: "var(--gold-dim)", opacity: 0.3 }}
+        letterSpacing="2"
+      >
+        &lt;
+      </text>
+      <text
+        x="360"
+        y="420"
+        style={{ fontSize: 24, fill: "var(--gold-dim)", opacity: 0.3 }}
+        letterSpacing="2"
+      >
+        /&gt;
+      </text>
+
+      {/* Animated dots */}
+      <circle
+        cx="150"
+        cy="50"
+        r="4"
+        style={{
+          fill: "var(--gold)",
+          animation: "pulse-dot 2s ease-in-out infinite",
+        }}
+      />
+      <circle
+        cx="250"
+        cy="450"
+        r="3"
+        style={{
+          fill: "var(--gold-dim)",
+          animation: "pulse-dot 2.5s ease-in-out infinite",
+        }}
+        opacity="0.5"
+      />
+    </svg>
+  );
+}
 
 /* ── HOOKS ──────────────────────────────────────────────────── */
 function useScrolled() {
@@ -1702,11 +1898,10 @@ function ApkDemo() {
   const [screen, setScreen] = useState("home");
   const [cart, setCart] = useState([]);
   const [notif, setNotif] = useState(null);
-  const [qty, setQty] = useState({});
 
   const products = [
     { id: 1, name: "Kopi Arabica", price: 45000, emoji: "☕" },
-    { id: 2, name: "Green Tea Latte", price: 38000, emoji: "🍵" },
+    { id: 2, name: "Green Tea", price: 38000, emoji: "🍵" },
     { id: 3, name: "Matcha Cake", price: 55000, emoji: "🎂" },
     { id: 4, name: "Croissant", price: 32000, emoji: "🥐" },
   ];
@@ -1733,63 +1928,73 @@ function ApkDemo() {
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
+        padding: "20px",
       }}
     >
-      {/* Phone frame */}
+      {/* Phone frame - PREMIUM */}
       <div
         style={{
-          width: 200,
+          width: 220,
           height: 360,
-          border: "2px solid rgba(201,168,76,.3)",
-          borderRadius: 24,
+          border: "6px solid #1a1a14",
+          borderRadius: 32,
           overflow: "hidden",
           background: "#0d0d0b",
           position: "relative",
-          boxShadow: "0 0 40px rgba(201,168,76,.08)",
+          boxShadow:
+            "0 20px 60px rgba(0,0,0,.6), inset 0 0 0 1px rgba(201,168,76,.2)",
         }}
       >
         {/* Notch */}
         <div
           style={{
-            width: 60,
-            height: 6,
-            background: "rgba(201,168,76,.2)",
-            borderRadius: 3,
-            margin: "8px auto",
-            display: "block",
+            width: 100,
+            height: 20,
+            background: "#0a0a08",
+            borderRadius: "0 0 20px 20px",
+            margin: "0 auto",
+            marginBottom: 4,
           }}
         />
+
         {/* Status bar */}
         <div
           style={{
-            padding: "0 12px 6px",
+            padding: "0 12px 8px",
             display: "flex",
             justifyContent: "space-between",
+            alignItems: "center",
             fontSize: 9,
             color: "var(--text-faint)",
           }}
         >
           <span>09:41</span>
-          <span>●●● 100%</span>
+          <div style={{ display: "flex", gap: 2 }}>
+            <span>●</span>
+            <span>●</span>
+            <span>●</span>
+          </div>
+          <span>100%</span>
         </div>
 
-        {/* Toast */}
+        {/* Toast notification */}
         {notif && (
           <div
             style={{
               position: "absolute",
-              top: 40,
-              left: 8,
-              right: 8,
-              background: "rgba(201,168,76,.9)",
-              padding: "6px 10px",
-              borderRadius: 8,
+              top: 50,
+              left: 10,
+              right: 10,
+              background: "rgba(201,168,76,.95)",
+              padding: "8px 12px",
+              borderRadius: 6,
               fontSize: 10,
               color: "#0a0a08",
-              fontWeight: 600,
+              fontWeight: 700,
               zIndex: 10,
               animation: "apk-pop .2s ease",
               textAlign: "center",
+              boxShadow: "0 4px 12px rgba(201,168,76,.4)",
             }}
           >
             ✓ {notif} ditambahkan
@@ -1798,39 +2003,46 @@ function ApkDemo() {
 
         {/* HOME screen */}
         {screen === "home" && (
-          <div style={{ padding: "0 10px" }}>
+          <div
+            style={{
+              padding: "12px 12px 60px",
+              height: "100%",
+              overflow: "auto",
+            }}
+          >
             <div
               style={{
                 fontSize: 9,
                 color: "var(--gold)",
                 letterSpacing: ".1em",
-                marginBottom: 4,
+                marginBottom: 6,
               }}
             >
-              SELAMAT PAGI ☀️
+              ☀️ PAGI
             </div>
             <div
               style={{
                 fontFamily: "Cormorant Garamond,serif",
-                fontSize: 17,
+                fontSize: 20,
                 color: "var(--cream)",
-                marginBottom: 10,
+                marginBottom: 12,
+                fontWeight: 400,
               }}
             >
-              Mau pesan apa?
+              Mau Pesan?
             </div>
             <div
               style={{
-                background: "rgba(255,255,255,.05)",
+                background: "rgba(255,255,255,.04)",
                 border: "1px solid var(--border)",
-                borderRadius: 8,
+                borderRadius: 6,
                 padding: "6px 10px",
                 fontSize: 9,
                 color: "var(--text-faint)",
                 marginBottom: 12,
               }}
             >
-              🔍 Cari menu...
+              🔍 Cari...
             </div>
             <div
               style={{
@@ -1842,39 +2054,56 @@ function ApkDemo() {
               {products.map((p) => (
                 <div
                   key={p.id}
+                  onClick={() => addCart(p)}
                   style={{
                     border: "1px solid var(--border)",
-                    borderRadius: 8,
+                    borderRadius: 6,
                     padding: "10px 8px",
                     textAlign: "center",
                     background: "var(--dark3)",
                     cursor: "pointer",
+                    transition: "all .2s",
+                    position: "relative",
+                    overflow: "hidden",
                   }}
-                  onClick={() => addCart(p)}
+                  onMouseEnter={(e) => {
+                    e.currentTarget.style.borderColor = "var(--gold)";
+                    e.currentTarget.style.background = "rgba(201,168,76,.08)";
+                  }}
+                  onMouseLeave={(e) => {
+                    e.currentTarget.style.borderColor = "var(--border)";
+                    e.currentTarget.style.background = "var(--dark3)";
+                  }}
                 >
-                  <div style={{ fontSize: 22, marginBottom: 4 }}>{p.emoji}</div>
+                  <div style={{ fontSize: 24, marginBottom: 4 }}>{p.emoji}</div>
                   <div
                     style={{
                       fontSize: 9,
                       color: "var(--cream)",
                       marginBottom: 2,
-                      lineHeight: 1.3,
+                      lineHeight: 1.2,
                     }}
                   >
                     {p.name}
                   </div>
-                  <div style={{ fontSize: 9, color: "var(--gold)" }}>
+                  <div
+                    style={{
+                      fontSize: 9,
+                      color: "var(--gold)",
+                      fontWeight: 600,
+                    }}
+                  >
                     {fmt(p.price)}
                   </div>
                   <div
                     style={{
                       marginTop: 6,
                       background: "rgba(201,168,76,.15)",
-                      border: "1px solid var(--gold-dim)",
-                      borderRadius: 4,
+                      borderRadius: 3,
                       padding: "3px",
                       fontSize: 8,
                       color: "var(--gold)",
+                      fontWeight: 600,
                     }}
                   >
                     + Keranjang
@@ -1887,18 +2116,27 @@ function ApkDemo() {
 
         {/* CART screen */}
         {screen === "cart" && (
-          <div style={{ padding: "0 10px" }}>
+          <div
+            style={{
+              padding: "12px 12px 60px",
+              height: "100%",
+              overflow: "auto",
+            }}
+          >
             <div
               style={{
                 fontFamily: "Cormorant Garamond,serif",
-                fontSize: 16,
+                fontSize: 18,
                 color: "var(--cream)",
                 marginBottom: 12,
+                fontWeight: 400,
               }}
             >
-              Keranjang{" "}
+              Keranjang
               {cart.length > 0 && (
-                <span style={{ fontSize: 11, color: "var(--gold)" }}>
+                <span
+                  style={{ fontSize: 10, color: "var(--gold)", marginLeft: 6 }}
+                >
                   ({cart.length})
                 </span>
               )}
@@ -1907,7 +2145,7 @@ function ApkDemo() {
               <div
                 style={{
                   textAlign: "center",
-                  padding: "30px 0",
+                  padding: "40px 0",
                   color: "var(--text-faint)",
                   fontSize: 11,
                 }}
@@ -1924,7 +2162,7 @@ function ApkDemo() {
                       justifyContent: "space-between",
                       alignItems: "center",
                       marginBottom: 8,
-                      padding: "6px 0",
+                      padding: "8px 0",
                       borderBottom: "1px solid var(--border)",
                     }}
                   >
@@ -1932,11 +2170,17 @@ function ApkDemo() {
                       <div style={{ fontSize: 10, color: "var(--cream)" }}>
                         {item.emoji} {item.name}
                       </div>
-                      <div style={{ fontSize: 9, color: "var(--gold)" }}>
+                      <div style={{ fontSize: 9, color: "var(--gold-dim)" }}>
                         {fmt(item.price)} × {item.qty}
                       </div>
                     </div>
-                    <div style={{ fontSize: 10, color: "var(--cream)" }}>
+                    <div
+                      style={{
+                        fontSize: 10,
+                        color: "var(--cream)",
+                        fontWeight: 600,
+                      }}
+                    >
                       {fmt(item.price * item.qty)}
                     </div>
                   </div>
@@ -1945,19 +2189,26 @@ function ApkDemo() {
                   style={{
                     display: "flex",
                     justifyContent: "space-between",
-                    padding: "8px 0",
+                    padding: "10px 0 8px",
                     borderTop: "1px solid var(--gold-dim)",
-                    marginTop: 4,
+                    marginTop: 8,
+                    marginBottom: 12,
                   }}
                 >
-                  <span style={{ fontSize: 10, color: "var(--text-muted)" }}>
-                    Total
+                  <span
+                    style={{
+                      fontSize: 10,
+                      color: "var(--text-muted)",
+                      fontWeight: 600,
+                    }}
+                  >
+                    TOTAL
                   </span>
                   <span
                     style={{
-                      fontSize: 11,
+                      fontSize: 12,
                       color: "var(--gold)",
-                      fontWeight: 600,
+                      fontWeight: 700,
                     }}
                   >
                     {fmt(total)}
@@ -1966,15 +2217,21 @@ function ApkDemo() {
                 <div
                   style={{
                     background: "linear-gradient(135deg,#c9a84c,#e8c97a)",
-                    borderRadius: 8,
-                    padding: "8px",
+                    borderRadius: 6,
+                    padding: "10px",
                     fontSize: 10,
                     color: "#0a0a08",
                     fontWeight: 700,
                     textAlign: "center",
-                    marginTop: 8,
                     cursor: "pointer",
+                    transition: "transform .2s",
                   }}
+                  onMouseEnter={(e) =>
+                    (e.currentTarget.style.transform = "scale(0.98)")
+                  }
+                  onMouseLeave={(e) =>
+                    (e.currentTarget.style.transform = "scale(1)")
+                  }
                 >
                   Bayar Sekarang
                 </div>
@@ -2011,17 +2268,18 @@ function ApkDemo() {
                 padding: "8px 0",
                 textAlign: "center",
                 cursor: "pointer",
-                borderTop: `1px solid ${screen === t.id ? "var(--gold)" : "transparent"}`,
+                borderTop: `2px solid ${screen === t.id ? "var(--gold)" : "transparent"}`,
                 transition: "all .2s",
               }}
             >
-              <div style={{ fontSize: 14 }}>{t.icon}</div>
+              <div style={{ fontSize: 16 }}>{t.icon}</div>
               <div
                 style={{
                   fontSize: 8,
                   color: screen === t.id ? "var(--gold)" : "var(--text-faint)",
-                  marginTop: 2,
+                  marginTop: 1,
                   letterSpacing: ".04em",
+                  fontWeight: 600,
                 }}
               >
                 {t.label}
@@ -2311,7 +2569,7 @@ export default function App() {
         </button>
       </nav>
 
-      {/* ── HERO BANNER ──────────────────────────────────────── */}
+      {/* ── HERO BANNER dengan GAMBAR ──────────────────────────── */}
       <section
         style={{
           minHeight: "100vh",
@@ -2395,150 +2653,164 @@ export default function App() {
           }}
         />
 
+        {/* HERO LAYOUT: TEXT + ILLUSTRATION */}
         <div
           style={{
-            maxWidth: 900,
-            textAlign: "center",
-            position: "relative",
+            maxWidth: 1000,
+            margin: "0 auto",
             zIndex: 1,
+            position: "relative",
           }}
         >
           <div
-            className="animate-hero d1"
             style={{
-              fontSize: 11,
-              letterSpacing: ".25em",
-              textTransform: "uppercase",
-              color: "var(--gold)",
-              marginBottom: 32,
-              display: "flex",
+              display: "grid",
+              gridTemplateColumns: "1fr 1fr",
+              gap: 80,
               alignItems: "center",
-              justifyContent: "center",
-              gap: 16,
             }}
           >
-            <span
-              style={{
-                width: 40,
-                height: 1,
-                background: "var(--gold-dim)",
-                display: "inline-block",
-              }}
-            />
-            Digital Craft Excellence
-            <span
-              style={{
-                width: 40,
-                height: 1,
-                background: "var(--gold-dim)",
-                display: "inline-block",
-              }}
-            />
-          </div>
-
-          <h1
-            className="animate-hero d2 serif"
-            style={{
-              fontSize: "clamp(48px,7vw,92px)",
-              fontWeight: 300,
-              lineHeight: 1.05,
-              letterSpacing: "-.02em",
-              color: "var(--cream)",
-              marginBottom: 16,
-            }}
-          >
-            Kami Wujudkan Visi Digital
-            <br />
-            <em style={{ fontStyle: "italic", color: "var(--gold)" }}>
-              Berkelas Dunia
-            </em>
-          </h1>
-
-          <p
-            className="animate-hero d3"
-            style={{
-              fontSize: 17,
-              lineHeight: 1.8,
-              color: "var(--text-muted)",
-              maxWidth: 580,
-              margin: "0 auto 52px",
-              fontWeight: 300,
-            }}
-          >
-            Dari website premium, game interaktif, hingga aplikasi mobile — kami
-            hadirkan solusi digital yang tidak hanya indah, tetapi juga
-            memberikan hasil nyata.
-          </p>
-
-          <div
-            className="animate-hero d4"
-            style={{
-              display: "flex",
-              gap: 16,
-              justifyContent: "center",
-              flexWrap: "wrap",
-              marginBottom: 60,
-            }}
-          >
-            <button
-              className="btn-gold"
-              style={{ fontSize: 14, padding: "16px 40px" }}
-              onClick={() =>
-                document
-                  .getElementById("layanan")
-                  .scrollIntoView({ behavior: "smooth" })
-              }
-            >
-              Jelajahi Layanan ✦
-            </button>
-            <button
-              className="btn-outline-gold"
-              style={{ fontSize: 14, padding: "16px 36px" }}
-            >
-              Lihat Portfolio →
-            </button>
-          </div>
-
-          <div
-            className="animate-hero d5"
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              gap: 48,
-              flexWrap: "wrap",
-            }}
-          >
-            {[
-              ["150+", "Proyek Selesai"],
-              ["5★", "Rating Klien"],
-              ["3 Thn", "Pengalaman"],
-              ["24/7", "Support"],
-            ].map(([v, l]) => (
-              <div key={l} style={{ textAlign: "center" }}>
-                <div
-                  className="serif"
+            {/* Text Content */}
+            <div>
+              <div
+                className="animate-hero d1"
+                style={{
+                  fontSize: 11,
+                  letterSpacing: ".25em",
+                  textTransform: "uppercase",
+                  color: "var(--gold)",
+                  marginBottom: 32,
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 16,
+                }}
+              >
+                <span
                   style={{
-                    fontSize: 32,
-                    fontWeight: 300,
-                    color: "var(--gold)",
-                    letterSpacing: "-.02em",
+                    width: 40,
+                    height: 1,
+                    background: "var(--gold-dim)",
+                    display: "inline-block",
                   }}
-                >
-                  {v}
-                </div>
-                <div
+                />
+                Digital Craft Excellence
+                <span
                   style={{
-                    fontSize: 11,
-                    color: "var(--text-faint)",
-                    letterSpacing: ".1em",
-                    textTransform: "uppercase",
-                    marginTop: 4,
+                    width: 40,
+                    height: 1,
+                    background: "var(--gold-dim)",
+                    display: "inline-block",
                   }}
-                >
-                  {l}
-                </div>
+                />
               </div>
-            ))}
+
+              <h1
+                className="animate-hero d2 serif"
+                style={{
+                  fontSize: "clamp(48px,5vw,72px)",
+                  fontWeight: 300,
+                  lineHeight: 1.05,
+                  letterSpacing: "-.02em",
+                  color: "var(--cream)",
+                  marginBottom: 16,
+                }}
+              >
+                Kami Wujudkan Visi Digital
+                <br />
+                <em style={{ fontStyle: "italic", color: "var(--gold)" }}>
+                  Berkelas Dunia
+                </em>
+              </h1>
+
+              <p
+                className="animate-hero d3"
+                style={{
+                  fontSize: 15,
+                  lineHeight: 1.8,
+                  color: "var(--text-muted)",
+                  marginBottom: 36,
+                  fontWeight: 300,
+                }}
+              >
+                Dari website premium, game interaktif, hingga aplikasi mobile —
+                kami hadirkan solusi digital yang tidak hanya indah, tetapi juga
+                memberikan hasil nyata.
+              </p>
+
+              <div
+                className="animate-hero d4"
+                style={{
+                  display: "flex",
+                  gap: 16,
+                  flexWrap: "wrap",
+                  marginBottom: 48,
+                }}
+              >
+                <button
+                  className="btn-gold"
+                  style={{ fontSize: 14, padding: "16px 40px" }}
+                  onClick={() =>
+                    document
+                      .getElementById("layanan")
+                      .scrollIntoView({ behavior: "smooth" })
+                  }
+                >
+                  Jelajahi Layanan ✦
+                </button>
+                <button
+                  className="btn-outline-gold"
+                  style={{ fontSize: 14, padding: "16px 36px" }}
+                >
+                  Lihat Portfolio →
+                </button>
+              </div>
+
+              <div
+                className="animate-hero d5"
+                style={{
+                  display: "flex",
+                  gap: 32,
+                  flexWrap: "wrap",
+                }}
+              >
+                {[
+                  ["150+", "Proyek Selesai"],
+                  ["5★", "Rating Klien"],
+                  ["3 Thn", "Pengalaman"],
+                  ["24/7", "Support"],
+                ].map(([v, l]) => (
+                  <div key={l} style={{ textAlign: "center" }}>
+                    <div
+                      className="serif"
+                      style={{
+                        fontSize: 28,
+                        fontWeight: 300,
+                        color: "var(--gold)",
+                        letterSpacing: "-.02em",
+                      }}
+                    >
+                      {v}
+                    </div>
+                    <div
+                      style={{
+                        fontSize: 11,
+                        color: "var(--text-faint)",
+                        letterSpacing: ".1em",
+                        textTransform: "uppercase",
+                        marginTop: 4,
+                      }}
+                    >
+                      {l}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Illustration */}
+            <div className="animate-hero d2">
+              <HeroIllustration />
+            </div>
           </div>
         </div>
 
@@ -2833,12 +3105,12 @@ export default function App() {
         </div>
       </section>
 
-      {/* ── PROCESS ──────────────────────────────────────────── */}
+      {/* ── PROCESS SECTION (CARD GRID - MIRIP TESTI) ──────────────────────── */}
       <section
         id="proses"
         style={{ padding: "120px 60px", background: "var(--dark2)" }}
       >
-        <div style={{ maxWidth: 900, margin: "0 auto" }}>
+        <div style={{ maxWidth: 1100, margin: "0 auto" }}>
           <Reveal>
             <div style={{ textAlign: "center", marginBottom: 80 }}>
               <p
@@ -2866,87 +3138,98 @@ export default function App() {
             </div>
           </Reveal>
 
-          <div style={{ position: "relative" }}>
-            <div
-              style={{
-                position: "absolute",
-                left: 23,
-                top: 48,
-                bottom: 48,
-                width: 1,
-                background: "var(--border)",
-              }}
-            />
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit,minmax(280px,1fr))",
+              gap: 20,
+            }}
+          >
             {PROCESS.map((p, i) => (
-              <Reveal key={p.n} delay={i * 0.1}>
-                <div
-                  style={{
-                    display: "flex",
-                    gap: 32,
-                    marginBottom: 48,
-                    alignItems: "flex-start",
-                  }}
-                >
+              <Reveal key={p.n} delay={i * 0.08}>
+                <div className="process-card" data-number={p.n}>
                   <div
-                    className="step-num"
-                    style={{ flexShrink: 0, background: "var(--dark2)" }}
+                    style={{
+                      display: "flex",
+                      alignItems: "flex-start",
+                      gap: 14,
+                      marginBottom: 16,
+                    }}
                   >
-                    {p.n}
-                  </div>
-                  <div style={{ paddingTop: 8 }}>
+                    <div
+                      style={{
+                        width: 40,
+                        height: 40,
+                        borderRadius: "50%",
+                        background:
+                          "linear-gradient(135deg,var(--gold-dim),var(--gold))",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        fontSize: 16,
+                        fontFamily: "Cormorant Garamond,serif",
+                        color: "#0a0a08",
+                        fontWeight: 600,
+                        flexShrink: 0,
+                      }}
+                    >
+                      {p.n}
+                    </div>
                     <h3
                       className="serif"
                       style={{
-                        fontSize: 22,
+                        fontSize: 18,
                         fontWeight: 400,
                         color: "var(--cream)",
-                        marginBottom: 10,
                       }}
                     >
                       {p.title}
                     </h3>
-                    <p
+                  </div>
+
+                  <p
+                    style={{
+                      color: "var(--text-muted)",
+                      lineHeight: 1.7,
+                      fontSize: 13,
+                      marginBottom: 16,
+                    }}
+                  >
+                    {p.desc}
+                  </p>
+
+                  {i === 2 && (
+                    <div
                       style={{
-                        color: "var(--text-muted)",
-                        lineHeight: 1.8,
-                        fontSize: 14,
+                        display: "inline-block",
+                        border: "1px solid var(--gold-dim)",
+                        padding: "6px 12px",
+                        fontSize: 10,
+                        color: "var(--gold)",
+                        letterSpacing: ".08em",
+                        textTransform: "uppercase",
+                        background: "rgba(201,168,76,.08)",
                       }}
                     >
-                      {p.desc}
-                    </p>
-                    {i === 2 && (
-                      <div
-                        style={{
-                          marginTop: 12,
-                          display: "inline-block",
-                          border: "1px solid var(--border)",
-                          padding: "8px 16px",
-                          fontSize: 11,
-                          color: "var(--gold)",
-                          letterSpacing: ".08em",
-                          textTransform: "uppercase",
-                        }}
-                      >
-                        DP 50% via Transfer / E-Wallet
-                      </div>
-                    )}
-                    {i === 4 && (
-                      <div
-                        style={{
-                          marginTop: 12,
-                          display: "inline-block",
-                          border: "1px solid var(--border)",
-                          padding: "8px 16px",
-                          fontSize: 11,
-                          color: "var(--gold)",
-                          letterSpacing: ".08em",
-                          textTransform: "uppercase",
-                        }}
-                      >
-                        Pelunasan 50% + Source Code Delivered
-                      </div>
-                    )}
-                  </div>
+                      DP 50%
+                    </div>
+                  )}
+                  {i === 4 && (
+                    <div
+                      style={{
+                        display: "inline-block",
+                        border: "1px solid var(--gold-dim)",
+                        padding: "6px 12px",
+                        fontSize: 10,
+                        color: "var(--gold)",
+                        letterSpacing: ".08em",
+                        textTransform: "uppercase",
+                        background: "rgba(201,168,76,.08)",
+                      }}
+                    >
+                      Pelunasan 50%
+                    </div>
+                  )}
                 </div>
               </Reveal>
             ))}
