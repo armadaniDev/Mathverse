@@ -274,7 +274,7 @@ const PLANS = [
 function HeroIllustration() {
   return (
     <svg
-      viewBox="0 0 400 500"
+      viewBox="0 0 480 520"
       xmlns="http://www.w3.org/2000/svg"
       style={{
         width: "100%",
@@ -282,182 +282,584 @@ function HeroIllustration() {
         animation: "float3d 6s ease-in-out infinite",
       }}
     >
-      {/* Background elements */}
       <defs>
-        <linearGradient id="heroGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop
-            offset="0%"
-            style={{ stopColor: "var(--gold-light)", stopOpacity: 0.3 }}
-          />
-          <stop
-            offset="100%"
-            style={{ stopColor: "var(--gold-dim)", stopOpacity: 0.1 }}
-          />
-        </linearGradient>
+        <clipPath id="screenClip">
+          <rect x="0" y="0" width="220" height="148" rx="6" />
+        </clipPath>
+        <clipPath id="phoneClip">
+          <rect x="0" y="0" width="88" height="160" rx="14" />
+        </clipPath>
+        <clipPath id="gameClip">
+          <rect x="0" y="0" width="200" height="130" rx="6" />
+        </clipPath>
       </defs>
 
-      {/* Floating orbs */}
-      <circle
-        cx="80"
-        cy="100"
-        r="40"
-        style={{ fill: "url(#heroGrad)" }}
-        opacity="0.4"
-      />
-      <circle
-        cx="320"
-        cy="150"
-        r="50"
-        style={{ fill: "var(--gold-dim)" }}
-        opacity="0.15"
-      />
-      <circle
-        cx="100"
-        cy="380"
-        r="35"
-        style={{ fill: "var(--gold-light)" }}
-        opacity="0.2"
-      />
-
-      {/* Laptop/Device illustration */}
-      <g transform="translate(200,250)">
-        {/* Screen */}
+      {/* ── LAPTOP / WEBSITE CARD ── */}
+      <g transform="translate(18, 30)">
         <rect
-          x="-100"
-          y="-80"
-          width="200"
-          height="140"
-          rx="8"
-          style={{
-            fill: "var(--dark3)",
-            stroke: "var(--gold-dim)",
-            strokeWidth: 2,
-          }}
+          width="230"
+          height="192"
+          rx="10"
+          fill="#1a1a14"
+          stroke="#c9a84c"
+          strokeWidth="0.8"
+          strokeOpacity="0.35"
         />
-        <rect
-          x="-95"
-          y="-72"
-          width="190"
-          height="125"
-          rx="4"
-          style={{
-            fill: "var(--dark)",
-            stroke: "var(--gold)",
-            strokeWidth: 1.5,
-            opacity: 0.5,
-          }}
-        />
-
-        {/* Screen content bars */}
-        <rect
-          x="-80"
-          y="-60"
-          width="160"
-          height="8"
-          rx="2"
-          style={{ fill: "var(--gold-light)" }}
-          opacity="0.4"
-        />
-        <rect
-          x="-80"
-          y="-45"
-          width="100"
-          height="6"
-          rx="1"
-          style={{ fill: "var(--gold)" }}
-          opacity="0.3"
-        />
-        <rect
-          x="-80"
-          y="-35"
-          width="140"
-          height="6"
-          rx="1"
-          style={{ fill: "var(--gold-dim)" }}
-          opacity="0.2"
-        />
-        <rect
-          x="-80"
-          y="-25"
-          width="120"
-          height="6"
-          rx="1"
-          style={{ fill: "var(--gold)" }}
-          opacity="0.25"
-        />
-
-        {/* Keyboard */}
-        <rect
-          x="-105"
-          y="65"
-          width="210"
-          height="50"
-          rx="4"
-          style={{ fill: "var(--gold-dim)", opacity: 0.15 }}
-        />
-        <g opacity="0.3">
-          {[...Array(5)].map((_, i) => (
-            <rect
-              key={i}
-              x={-100 + i * 40}
-              y="75"
-              width="30"
-              height="25"
-              rx="2"
-              style={{ fill: "var(--border-hover)" }}
-            />
-          ))}
+        <text
+          x="16"
+          y="22"
+          fontFamily="'Jost',sans-serif"
+          fontSize="9"
+          letterSpacing="2"
+          fill="#c9a84c"
+          opacity="0.7"
+        >
+          WEBSITE
+        </text>
+        <g transform="translate(5, 30)">
+          <rect
+            width="220"
+            height="148"
+            rx="7"
+            fill="#0d0d0b"
+            stroke="#c9a84c"
+            strokeWidth="1"
+            strokeOpacity="0.4"
+          />
+          <rect x="5" y="5" width="210" height="138" rx="4" fill="#111109" />
+          <rect x="5" y="5" width="210" height="22" rx="4" fill="#0a0a08" />
+          <circle cx="18" cy="16" r="4" fill="#c0392b" opacity="0.8" />
+          <circle cx="30" cy="16" r="4" fill="#e67e22" opacity="0.8" />
+          <circle cx="42" cy="16" r="4" fill="#27ae60" opacity="0.8" />
+          <rect
+            x="55"
+            y="10"
+            width="100"
+            height="12"
+            rx="3"
+            fill="#1a1a14"
+            stroke="#c9a84c"
+            strokeWidth="0.5"
+            strokeOpacity="0.3"
+          />
+          <text
+            x="62"
+            y="20"
+            fontFamily="monospace"
+            fontSize="7"
+            fill="#5a5448"
+          >
+            vertexstudio.id
+          </text>
+          <rect
+            x="10"
+            y="32"
+            width="88"
+            height="10"
+            rx="2"
+            fill="#c9a84c"
+            opacity="0.7"
+          />
+          <rect
+            x="10"
+            y="46"
+            width="140"
+            height="6"
+            rx="1"
+            fill="#9a9080"
+            opacity="0.35"
+          />
+          <rect
+            x="10"
+            y="56"
+            width="120"
+            height="6"
+            rx="1"
+            fill="#9a9080"
+            opacity="0.25"
+          />
+          <rect
+            x="10"
+            y="70"
+            width="56"
+            height="18"
+            rx="2"
+            fill="#c9a84c"
+            opacity="0.9"
+          />
+          <text
+            x="15"
+            y="83"
+            fontFamily="sans-serif"
+            fontSize="7"
+            fill="#0a0a08"
+            fontWeight="700"
+          >
+            Pesan Kini
+          </text>
+          <rect
+            x="120"
+            y="32"
+            width="88"
+            height="90"
+            rx="4"
+            fill="#1a1a14"
+            stroke="#c9a84c"
+            strokeWidth="0.6"
+            strokeOpacity="0.2"
+          />
+          <rect
+            x="134"
+            y="46"
+            width="60"
+            height="8"
+            rx="2"
+            fill="#c9a84c"
+            opacity="0.25"
+          />
+          <rect
+            x="134"
+            y="58"
+            width="46"
+            height="8"
+            rx="2"
+            fill="#c9a84c"
+            opacity="0.15"
+          />
+          <rect
+            x="134"
+            y="70"
+            width="54"
+            height="8"
+            rx="2"
+            fill="#c9a84c"
+            opacity="0.2"
+          />
+          <rect
+            x="134"
+            y="82"
+            width="38"
+            height="8"
+            rx="2"
+            fill="#c9a84c"
+            opacity="0.12"
+          />
+          <rect
+            x="5"
+            y="126"
+            width="210"
+            height="17"
+            rx="0"
+            fill="#0d0d0b"
+            opacity="0.8"
+          />
+          <rect x="12" y="131" width="30" height="5" rx="1" fill="#5a5448" />
+          <rect x="50" y="131" width="30" height="5" rx="1" fill="#5a5448" />
+          <rect x="90" y="131" width="30" height="5" rx="1" fill="#5a5448" />
         </g>
-
-        {/* Trackpad */}
         <rect
-          x="-35"
-          y="100"
-          width="70"
+          x="0"
+          y="180"
+          width="220"
           height="10"
-          rx="2"
-          style={{ fill: "var(--gold)", opacity: 0.2 }}
+          rx="3"
+          fill="#111109"
+          stroke="#c9a84c"
+          strokeWidth="0.5"
+          strokeOpacity="0.2"
+        />
+        <rect x="68" y="182" width="84" height="6" rx="2" fill="#1a1a14" />
+      </g>
+
+      {/* ── GAME CARD ── */}
+      <g transform="translate(258, 18)">
+        <rect
+          width="210"
+          height="198"
+          rx="10"
+          fill="#050510"
+          stroke="#6c63ff"
+          strokeWidth="0.8"
+          strokeOpacity="0.5"
+        />
+        <text
+          x="14"
+          y="22"
+          fontFamily="'Jost',sans-serif"
+          fontSize="9"
+          letterSpacing="2"
+          fill="#a89df5"
+          opacity="0.9"
+        >
+          GAME
+        </text>
+        <g transform="translate(5, 30)">
+          <rect
+            width="200"
+            height="130"
+            rx="6"
+            fill="#080815"
+            stroke="#6c63ff"
+            strokeWidth="0.7"
+            strokeOpacity="0.4"
+          />
+          <rect x="0" y="0" width="200" height="18" rx="6" fill="#0d0d1f" />
+          <text
+            x="10"
+            y="13"
+            fontFamily="monospace"
+            fontSize="7"
+            fill="#a89df5"
+          >
+            SCORE
+          </text>
+          <text
+            x="42"
+            y="13"
+            fontFamily="monospace"
+            fontSize="7"
+            fill="#e8c97a"
+            fontWeight="700"
+          >
+            2480
+          </text>
+          <text
+            x="100"
+            y="13"
+            fontFamily="monospace"
+            fontSize="7"
+            fill="#a89df5"
+          >
+            LVL
+          </text>
+          <text
+            x="118"
+            y="13"
+            fontFamily="monospace"
+            fontSize="7"
+            fill="#e8c97a"
+            fontWeight="700"
+          >
+            3
+          </text>
+          <circle cx="22" cy="50" r="1" fill="white" opacity="0.5" />
+          <circle cx="55" cy="38" r="1.5" fill="white" opacity="0.6" />
+          <circle cx="80" cy="65" r="1" fill="white" opacity="0.4" />
+          <circle cx="120" cy="42" r="1" fill="white" opacity="0.5" />
+          <circle cx="160" cy="55" r="1.5" fill="white" opacity="0.7" />
+          <circle cx="175" cy="38" r="1" fill="white" opacity="0.4" />
+          <text x="18" y="50" fontSize="13" textAnchor="middle">
+            👾
+          </text>
+          <text x="60" y="50" fontSize="13" textAnchor="middle">
+            👾
+          </text>
+          <text x="102" y="50" fontSize="13" textAnchor="middle">
+            👾
+          </text>
+          <text x="38" y="68" fontSize="11" textAnchor="middle">
+            👾
+          </text>
+          <text x="80" y="68" fontSize="11" textAnchor="middle">
+            👾
+          </text>
+          <rect
+            x="99"
+            y="80"
+            width="3"
+            height="12"
+            rx="1.5"
+            fill="#e8c97a"
+            opacity="0.9"
+          />
+          <ellipse
+            cx="100"
+            cy="92"
+            rx="5"
+            ry="2"
+            fill="#e8c97a"
+            opacity="0.2"
+          />
+          <text x="100" y="118" fontSize="18" textAnchor="middle">
+            🚀
+          </text>
+          <rect
+            x="0"
+            y="122"
+            width="200"
+            height="8"
+            rx="0"
+            fill="#6c63ff"
+            opacity="0.07"
+          />
+        </g>
+        <g transform="translate(5, 166)">
+          <rect
+            width="200"
+            height="26"
+            rx="6"
+            fill="#0d0d1f"
+            stroke="#6c63ff"
+            strokeWidth="0.5"
+            strokeOpacity="0.3"
+          />
+          <rect
+            x="12"
+            y="6"
+            width="36"
+            height="14"
+            rx="4"
+            fill="#1a1a2e"
+            stroke="#a89df5"
+            strokeWidth="0.7"
+          />
+          <text
+            x="30"
+            y="16"
+            fontFamily="monospace"
+            fontSize="9"
+            textAnchor="middle"
+            fill="#a89df5"
+          >
+            ◀
+          </text>
+          <rect
+            x="54"
+            y="6"
+            width="36"
+            height="14"
+            rx="4"
+            fill="#1a1a2e"
+            stroke="#a89df5"
+            strokeWidth="0.7"
+          />
+          <text
+            x="72"
+            y="16"
+            fontFamily="monospace"
+            fontSize="9"
+            textAnchor="middle"
+            fill="#a89df5"
+          >
+            ▶
+          </text>
+          <rect
+            x="138"
+            y="6"
+            width="54"
+            height="14"
+            rx="4"
+            fill="rgba(201,168,76,0.18)"
+            stroke="#c9a84c"
+            strokeWidth="0.7"
+          />
+          <text
+            x="165"
+            y="16"
+            fontFamily="monospace"
+            fontSize="7"
+            textAnchor="middle"
+            fill="#e8c97a"
+            letterSpacing="1"
+          >
+            RESTART
+          </text>
+        </g>
+      </g>
+
+      {/* ── MOBILE APP CARD ── */}
+      <g transform="translate(160, 260)">
+        <rect
+          width="160"
+          height="238"
+          rx="22"
+          fill="#0d0d0b"
+          stroke="#c9a84c"
+          strokeWidth="1"
+          strokeOpacity="0.5"
+        />
+        <text
+          x="80"
+          y="-10"
+          fontFamily="'Jost',sans-serif"
+          fontSize="9"
+          letterSpacing="2"
+          textAnchor="middle"
+          fill="#c9a84c"
+          opacity="0.7"
+        >
+          MOBILE APP
+        </text>
+        <rect x="46" y="8" width="68" height="14" rx="7" fill="#0a0a08" />
+        <circle cx="80" cy="15" r="3" fill="#1a1a14" />
+        <circle cx="80" cy="15" r="1.5" fill="#2a2a20" />
+        <text x="18" y="34" fontFamily="monospace" fontSize="7" fill="#5a5448">
+          09:41
+        </text>
+        <text
+          x="125"
+          y="34"
+          fontFamily="monospace"
+          fontSize="7"
+          fill="#5a5448"
+          textAnchor="end"
+        >
+          100%
+        </text>
+        <rect x="10" y="40" width="140" height="24" rx="4" fill="#111109" />
+        <text
+          x="20"
+          y="56"
+          fontFamily="'Cormorant Garamond',serif"
+          fontSize="13"
+          fill="#c9a84c"
+        >
+          Mau Pesan?
+        </text>
+        <rect
+          x="10"
+          y="68"
+          width="140"
+          height="16"
+          rx="4"
+          fill="rgba(255,255,255,0.04)"
+          stroke="#c9a84c"
+          strokeWidth="0.5"
+          strokeOpacity="0.2"
+        />
+        <text x="18" y="79" fontFamily="sans-serif" fontSize="7" fill="#5a5448">
+          🔍 Cari produk...
+        </text>
+        {/* grid produk */}
+        {[
+          { x: 10, y: 90, emoji: "☕", name: "Kopi Arabica", price: "45k" },
+          { x: 80, y: 90, emoji: "🍵", name: "Green Tea", price: "38k" },
+          { x: 10, y: 154, emoji: "🎂", name: "Matcha Cake", price: "55k" },
+          { x: 80, y: 154, emoji: "🥐", name: "Croissant", price: "32k" },
+        ].map((p) => (
+          <g key={p.name} transform={`translate(${p.x}, ${p.y})`}>
+            <rect
+              width="64"
+              height="58"
+              rx="6"
+              fill="#1a1a14"
+              stroke="#c9a84c"
+              strokeWidth="0.5"
+              strokeOpacity="0.25"
+            />
+            <text x="32" y="24" fontSize="18" textAnchor="middle">
+              {p.emoji}
+            </text>
+            <text
+              x="32"
+              y="39"
+              fontFamily="sans-serif"
+              fontSize="7"
+              textAnchor="middle"
+              fill="#e8e0d0"
+            >
+              {p.name}
+            </text>
+            <text
+              x="32"
+              y="50"
+              fontFamily="sans-serif"
+              fontSize="7"
+              textAnchor="middle"
+              fill="#c9a84c"
+              fontWeight="700"
+            >
+              {p.price}
+            </text>
+          </g>
+        ))}
+        <rect x="0" y="218" width="160" height="20" rx="0" fill="#0a0a08" />
+        <rect
+          x="0"
+          y="218"
+          width="160"
+          height="1"
+          fill="#c9a84c"
+          opacity="0.15"
+        />
+        <text x="40" y="231" fontSize="11" textAnchor="middle">
+          🏠
+        </text>
+        <text x="120" y="231" fontSize="11" textAnchor="middle">
+          🛒
+        </text>
+        <rect
+          x="24"
+          y="218"
+          width="32"
+          height="2"
+          rx="1"
+          fill="#c9a84c"
+          opacity="0.85"
         />
       </g>
 
-      {/* Code brackets decoration */}
-      <text
-        x="20"
-        y="80"
-        style={{ fontSize: 24, fill: "var(--gold-dim)", opacity: 0.3 }}
-        letterSpacing="2"
-      >
-        &lt;
-      </text>
-      <text
-        x="360"
-        y="420"
-        style={{ fontSize: 24, fill: "var(--gold-dim)", opacity: 0.3 }}
-        letterSpacing="2"
-      >
-        /&gt;
-      </text>
+      {/* ── CONNECTOR LINES ── */}
+      <line
+        x1="133"
+        y1="224"
+        x2="200"
+        y2="278"
+        stroke="#c9a84c"
+        strokeWidth="0.5"
+        strokeOpacity="0.2"
+        strokeDasharray="4 4"
+      />
+      <line
+        x1="330"
+        y1="216"
+        x2="320"
+        y2="278"
+        stroke="#6c63ff"
+        strokeWidth="0.5"
+        strokeOpacity="0.2"
+        strokeDasharray="4 4"
+      />
 
-      {/* Animated dots */}
-      <circle
-        cx="150"
-        cy="50"
-        r="4"
-        style={{
-          fill: "var(--gold)",
-          animation: "pulse-dot 2s ease-in-out infinite",
-        }}
-      />
-      <circle
-        cx="250"
-        cy="450"
-        r="3"
-        style={{
-          fill: "var(--gold-dim)",
-          animation: "pulse-dot 2.5s ease-in-out infinite",
-        }}
-        opacity="0.5"
-      />
+      {/* ── SKILL BADGES ── */}
+      {[
+        { x: 14, y: 240, icon: "⚛️", label: "React", w: 74 },
+        { x: 14, y: 268, icon: "🎨", label: "Flutter", w: 68 },
+        { x: 14, y: 296, icon: "🎮", label: "Unity", w: 68 },
+        { x: 390, y: 240, icon: "💚", label: "Node.js", w: 76 },
+        { x: 394, y: 268, icon: "🔥", label: "Firebase", w: 74 },
+        { x: 396, y: 296, icon: "📦", label: "Three.js", w: 72 },
+      ].map((b) => (
+        <g key={b.label} transform={`translate(${b.x}, ${b.y})`}>
+          <rect
+            width={b.w}
+            height="22"
+            rx="11"
+            fill="#1a1a14"
+            stroke="#c9a84c"
+            strokeWidth="0.7"
+            strokeOpacity="0.4"
+          />
+          <text
+            x={b.w / 2}
+            y="15"
+            fontFamily="sans-serif"
+            fontSize="9"
+            textAnchor="middle"
+            fill="#9a9080"
+            letterSpacing="0.5"
+          >
+            {b.icon} {b.label}
+          </text>
+        </g>
+      ))}
+
+      {/* ── DOTS ── */}
+      <circle cx="248" cy="80" r="3" fill="#c9a84c" opacity="0.5" />
+      <circle cx="248" cy="180" r="3" fill="#6c63ff" opacity="0.4" />
+      <circle cx="248" cy="350" r="2" fill="#c9a84c" opacity="0.3" />
+      <circle cx="152" cy="400" r="2.5" fill="#c9a84c" opacity="0.4" />
+      <circle cx="338" cy="400" r="2" fill="#6c63ff" opacity="0.35" />
     </svg>
   );
 }
